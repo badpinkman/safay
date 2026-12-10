@@ -321,6 +321,8 @@ Android. The download section has a card per released system and names the ones 
 `site/src/assets/badges/` are Apple's artwork for each language, unmodified.
 
 - `make site` builds it and `make site-serve` serves it at `http://localhost:8787`.
+- `site/src/assets/social-card.jpg` is the shared 1200 × 630 preview for Open Graph and X. Its localized alternative
+  text is in `site/i18n/`, and its image metadata is in `site/src/_meta.html`.
 - `make site-shots` refreshes `site/shots/*.webp` and the logo sizes from `docs/img/` and `docs/screenshots/` (needs
   Pillow). Commit the results; the site build never runs the app. It keeps `site/shots/device-*.webp`: store
   screenshots in device frames, made separately because the frames are licensed artwork that stays out of the

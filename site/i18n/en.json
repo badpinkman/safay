@@ -1,4 +1,5 @@
 {
+  "social_card_alt": "Safay, a two-factor authenticator that keeps codes encrypted on your device. The desktop and iPhone apps show sample accounts.",
   "meta_title": "Safay: a private two-factor authenticator",
   "meta_description": "Safay is a free, open-source two-factor authenticator. It keeps your TOTP codes in an encrypted vault on your own device and backs it up to storage you choose, with no account and no server.",
   "privacy_meta_title": "Privacy policy · Safay",

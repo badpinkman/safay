@@ -117,7 +117,7 @@ def render(template: str, lang: str, root: str, page: str, strings: dict[str, st
         if key == "@og_locale":
             return locale
         if key == "@og_image":
-            return f"{SITE_URL}{shot_path('main-split', lang)}"
+            return f"{SITE_URL}/assets/social-card.jpg"
         if key == "@shot":
             return shot_path(argument or "", lang)
         if key == "@alternates":
