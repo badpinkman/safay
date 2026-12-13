@@ -9,6 +9,10 @@ and versions follow [Semantic Versioning](https://semver.org/). A release's sect
 
 - The Safay website has a dedicated social sharing preview featuring the desktop and iPhone apps.
 
+### Security
+
+- Updated the JSON parser to address three RustSec advisories and replaced withdrawn Serde and pin-project-lite versions.
+
 ## [1.8.0] - 2026-12-06
 
 Install Safay on Windows and Linux, and search all your accounts at once.
