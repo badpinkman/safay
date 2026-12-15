@@ -630,6 +630,7 @@ fn security(s: Store) -> impl IntoElement {
             move || {
                 safay_app::preferences::AUTO_LOCK_MINUTES
                     .iter()
+                    .filter(|&&m| m != 0 || crate::platform::supports::DEVICE_LOCK_ONLY)
                     .map(|&m| {
                         let label = if m == 0 { s.label("When Device Locks") } else { s.count("minutes", m as usize) };
                         SelectItem::new(m.to_string(), label)

@@ -249,6 +249,15 @@ pub mod supports {
     pub const UPDATES: bool = true;
     /// Launchers (Alfred, Raycast, Tinycast) through AppleScript: the third-party plugin interface.
     pub const AUTOMATION: bool = cfg!(target_os = "macos");
+    /// Auto-lock "When Device Locks", with no idle timer: offered where the system itself reports every lock, sleep and
+    /// user switch. Linux desktops report them only through the desktop's services, and phones keep an idle timer. The
+    /// preferences accept the choice on the same systems (`safay_app::preferences::AUTO_LOCK_MINUTES`).
+    pub const DEVICE_LOCK_ONLY: bool = cfg!(any(target_os = "macos", target_os = "windows"));
+}
+#[cfg(test)]
+#[test]
+fn device_lock_only_is_offered_where_the_preferences_accept_it() {
+    assert_eq!(supports::DEVICE_LOCK_ONLY, safay_app::preferences::AUTO_LOCK_MINUTES.contains(&0));
 }
 /// Whether the app launches at login (the system's login item, not a stored preference). From an AppImage, the
 /// autostart entry Safay writes for the image (`appimage`); elsewhere NSH's login item.
