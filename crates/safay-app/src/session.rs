@@ -326,7 +326,7 @@ impl Session {
             failures,
             wait_started: now,
             last_activity: now,
-            auto_lock: Duration::from_secs(preferences.auto_lock_minutes * 60),
+            auto_lock: auto_lock_after(preferences.auto_lock_minutes),
             preferences,
             launcher: {
                 let launcher = Arc::new(crate::launcher::Launcher::default());
@@ -381,7 +381,7 @@ impl Session {
         }
         self.repo.set_preferences(next)?;
         self.preferences = next;
-        self.auto_lock = Duration::from_secs(next.auto_lock_minutes * 60);
+        self.auto_lock = auto_lock_after(next.auto_lock_minutes);
         self.tick();
         self.launcher.set_enabled(next.launcher);
         self.index_for_launchers();
@@ -445,7 +445,7 @@ impl Session {
         Ok(())
     }
     pub fn set_auto_lock(&mut self, minutes: u64) -> Result<(), Error> {
-        if ![1, 5, 15, 30].contains(&minutes) {
+        if !crate::preferences::AUTO_LOCK_MINUTES.contains(&minutes) {
             return Err(Error::Fields);
         }
         self.set_preferences(crate::preferences::Preferences { auto_lock_minutes: minutes, ..self.preferences })
@@ -1286,6 +1286,10 @@ impl Session {
         self.launcher.set_enabled(false);
         Ok(())
     }
+}
+/// Idle time before locking; 0 minutes never locks on idle, only when the device locks (the gate's epoch).
+fn auto_lock_after(minutes: u64) -> Duration {
+    if minutes == 0 { Duration::MAX } else { Duration::from_secs(minutes * 60) }
 }
 pub fn placeholders() -> Placeholders {
     Placeholders { unknown_issuer: "Unknown service".into(), empty_username: "No account name".into() }

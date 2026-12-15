@@ -5,6 +5,11 @@ and versions follow [Semantic Versioning](https://semver.org/). A release's sect
 
 ## [Unreleased]
 
+### Added
+
+- **Auto-Lock** (macOS and Windows): choose "When Device Locks" to lock only when the device locks, sleeps or switches
+  user, without an idle timer.
+
 ### Changed
 
 - The Safay website has a dedicated social sharing preview featuring the desktop and iPhone apps.
