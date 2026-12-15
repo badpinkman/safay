@@ -263,6 +263,21 @@ fn preferences_survive_restart_without_sensitive_fields() {
     assert!(!json.contains(SECRET));
 }
 #[test]
+fn auto_lock_on_device_lock_only_ignores_idle_time_but_not_the_device_lock() {
+    let (mut s, _, time, gate) = setup();
+    s.create(PASSWORD, false).unwrap();
+    if !cfg!(any(target_os = "macos", target_os = "windows")) {
+        // Linux desktops and phones keep an idle timer.
+        assert_eq!(s.set_auto_lock(0), Err(Error::Fields));
+        return;
+    }
+    s.set_auto_lock(0).unwrap();
+    time.advance(30 * 24 * 60 * 60);
+    assert!(s.projection("", None).unwrap().unlocked);
+    gate.fetch_add(1, Ordering::SeqCst);
+    assert!(!s.projection("", None).unwrap().unlocked);
+}
+#[test]
 fn first_launch_restore_requires_authenticated_export_and_independent_password() {
     let (mut source, _, _, _) = setup();
     source.create(PASSWORD, false).unwrap();

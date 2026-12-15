@@ -1,5 +1,10 @@
 //! Only non-sensitive, per-device preferences belong outside the encrypted vault.
 use serde::{Deserialize, Serialize};
+/// The auto-lock choices in minutes. 0 locks only when the device locks, sleeps or switches user: offered where the
+/// system always reports that (macOS, Windows); Linux desktops, whose lock detection depends on the desktop, and phones
+/// keep an idle timer.
+pub const AUTO_LOCK_MINUTES: &[u64] =
+    if cfg!(any(target_os = "macos", target_os = "windows")) { &[1, 5, 15, 30, 0] } else { &[1, 5, 15, 30] };
 #[derive(Clone, Copy, Default, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Appearance {
@@ -113,7 +118,7 @@ impl Default for Preferences {
 impl Preferences {
     /// Out-of-range values fall back to defaults; the tray and the Dock icon are never both hidden.
     pub fn validated(self) -> Self {
-        let mut next = if [1, 5, 15, 30].contains(&self.auto_lock_minutes) { self } else { Self { auto_lock_minutes: 5, ..self } };
+        let mut next = if AUTO_LOCK_MINUTES.contains(&self.auto_lock_minutes) { self } else { Self { auto_lock_minutes: 5, ..self } };
         if !safay_core::reminder::DAYS.contains(&next.key_reminder_days) {
             next.key_reminder_days = safay_core::reminder::DEFAULT_DAYS;
         }
@@ -190,7 +195,7 @@ mod update_tests {
     }
     #[test]
     fn auto_lock_takes_the_offered_times_only() {
-        for minutes in [1, 5, 15, 30] {
+        for &minutes in AUTO_LOCK_MINUTES {
             assert_eq!(Preferences { auto_lock_minutes: minutes, ..Default::default() }.validated().auto_lock_minutes, minutes);
         }
         assert_eq!(Preferences { auto_lock_minutes: 60, ..Default::default() }.validated().auto_lock_minutes, 5);

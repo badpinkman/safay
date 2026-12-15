@@ -5,6 +5,11 @@ and versions follow [Semantic Versioning](https://semver.org/). A release's sect
 
 ## [Unreleased]
 
+### Added
+
+- **Auto-Lock** (macOS and Windows): choose "When Device Locks" to lock only when the device locks, sleeps or switches
+  user, without an idle timer.
+
 ## [1.8.0] - 2026-12-06
 
 Install Safay on Windows and Linux, and search all your accounts at once.
