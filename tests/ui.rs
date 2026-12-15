@@ -350,10 +350,13 @@ fn settings_choice_applies_at_once_and_is_kept() {
     app.press("role:button[Settings]").unwrap();
     app.press("role:button[Security]").unwrap();
     app.wait_for("5 minutes").unwrap();
+    // "When Device Locks" is offered on macOS and Windows only.
+    let choice = if cfg!(any(target_os = "macos", target_os = "windows")) { "When Device Locks" } else { "1 minute" };
     app.press("role:combobox[Auto-Lock]").unwrap();
-    app.press("1 minute").unwrap();
-    // Shown at once, while the write runs in the background; the page stays usable (no busy state).
     app.wait_for("1 minute").unwrap();
+    app.press(choice).unwrap();
+    // Shown at once, while the write runs in the background; the page stays usable (no busy state).
+    app.wait_for(choice).unwrap();
     // Periodic refreshes and a lock/unlock re-read the stored preferences: the choice stays.
     app.press("role:button[Close]").unwrap();
     app.press("role:button[Lock]").unwrap();
@@ -363,7 +366,7 @@ fn settings_choice_applies_at_once_and_is_kept() {
     app.wait_for_within("No 2FA accounts yet", Duration::from_secs(20)).unwrap();
     app.press("role:button[Settings]").unwrap();
     app.press("role:button[Security]").unwrap();
-    app.wait_for("1 minute").unwrap();
+    app.wait_for(choice).unwrap();
     assert!(!app.screen().texts().contains(&"5 minutes"));
 }
 /// First-run restore lists the cloud storage services; their connection sheet opens over onboarding and Back closes it

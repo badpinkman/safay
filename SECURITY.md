@@ -56,9 +56,11 @@ framework's text and image buffers and the system clipboard cannot be guaranteed
 - From the fifth consecutive failure, the next attempt waits 30 seconds, doubling with each further failure up to 300. The wait is measured on a
   monotonic clock that keeps counting through sleep and restarts in full after a relaunch. Turning the delay off
   requires the master password.
-- Auto-lock after 1, 5, 15 or 30 minutes without input to Safay (no "never"); locking also happens on sleep, screen lock,
-  screensaver and user switching. Locking advances an epoch first: every window hides sensitive content at once, and a
-  key derivation or file operation that finishes later cannot revive the session.
+- Auto-lock after 1, 5, 15 or 30 minutes without input to Safay, or, on macOS and Windows, only when the device locks
+  (no idle timer: the vault stays open while the device stays unlocked, so it relies on the system's own screen lock;
+  Linux desktops and phones always keep an idle timer, and there is no "never"); locking
+  also happens on sleep, screen lock, screensaver and user switching. Locking advances an epoch first: every window hides
+  sensitive content at once, and a key derivation or file operation that finishes later cannot revive the session.
 - Showing a secret or a QR code, exporting, changing the password, resetting, turning off the attempt delay, and
   copying a code for a launcher all verify the user again. The system login password is never accepted instead of the
   master password: it proves nothing about this vault.
